@@ -1,0 +1,16 @@
+/.lake/
+/.build/
+/logs/
+/.venv/
+.DS_Store
+__pycache__/
+*.pyc
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.ndjson
+*.log
+*.tex
+*.pdf
+*.zip

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StrictPolya.counting_bound",
+    "StrictPolya.strict_polya",
+    "StrictPolya.spectral_data",
+    "StrictPolya.operator_spectrum"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

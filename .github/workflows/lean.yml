@@ -1,0 +1,101 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  proof:
+    name: Build, audit and replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - name: Make room for the Mathlib cache and the kernel replay
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          # Only unused SDKs on this disposable GitHub-hosted VM.
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift
+          df -h /
+          free -h
+          # The full export is much larger in memory than on disk.
+          # Reserve at least 19 GiB for Lean, Mathlib and build products.
+          available=$(df -BG --output=avail / | tail -1 | tr -dc '0-9')
+          ram=$(awk '/MemTotal/ {print int($2/1048576)}' /proc/meminfo)
+          swap=$(awk '/SwapTotal/ {print int($2/1048576)}' /proc/meminfo)
+          extra=$((36 - ram - swap))
+          if (( extra > available - 20 )); then extra=$((available - 20)); fi
+          if (( extra > 0 )); then
+            sudo install -m 600 /dev/null /proof-swap
+            sudo fallocate -l "${extra}G" /proof-swap
+            sudo mkswap /proof-swap
+            sudo swapon /proof-swap
+          fi
+          free -h
+      - name: Set up a sandbox using Palomar's pinned bubblewrap installer
+        env:
+          PALOMAR_COMMIT: c18d9ea8e9c24a9e334bc0e6c0900b241162ea92
+          INSTALLER_SHA: 0fd9867a3d00901d4e6967e206b563a63db90e8cd16576eaa974a78043921d49
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq meson ninja-build libcap-dev pkg-config
+          curl -fsSL --retry 2 -o install_bwrap.sh \
+            "https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/$PALOMAR_COMMIT/scripts/install_bwrap.sh" ||
+            curl -fsSL --retry 2 -H 'Accept: application/vnd.github.raw+json' -o install_bwrap.sh \
+              "https://api.github.com/repos/PalomarRegistry/PalomarSubmission/contents/scripts/install_bwrap.sh?ref=$PALOMAR_COMMIT"
+          echo "$INSTALLER_SHA  install_bwrap.sh" | sha256sum --check
+          bwrap=$(bash install_bwrap.sh "$RUNNER_TEMP/bwrap-bin")
+          "$bwrap" --unshare-user --unshare-pid --ro-bind / / true
+          echo "COMPARATOR_BWRAP=$bwrap" >> "$GITHUB_ENV"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the source hashes before building
+        run: sha256sum --check --quiet verification/SHA256SUMS
+      - name: Build with the pinned Lean and Mathlib
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1.8.0
+        env:
+          MATHLIB_CACHE_DIR: ${{ runner.temp }}/strict-polya-mathlib
+        with:
+          auto-config: 'false'
+          build: 'true'
+          use-mathlib-cache: 'true'
+          use-github-cache: 'false'
+      - name: Free the downloaded archives after extracting Mathlib
+        if: runner.environment == 'github-hosted'
+        shell: bash
+        run: |
+          archives="$RUNNER_TEMP/strict-polya-mathlib"
+          if [[ -d "$archives" ]]; then
+            find "$archives" -type f -name '*.ltar' -delete
+          fi
+          df -h /
+      - name: Audit all project declarations and print theorem dependencies
+        run: |
+          lake env lean --version
+          lake env lean --run verification/CompareTypes.lean
+          lake env lean verification/Audit.lean
+          lake env lean --run verification/Dependencies.lean
+      - name: Compare Challenge with Solution and replay with con-ron and Lean
+        run: |
+          df -h /
+          free -h
+          /usr/bin/time -v ./scripts/verify-comparator.sh
+      - name: Verify that the pinned files did not change
+        run: |
+          sha256sum --check --quiet verification/SHA256SUMS
+          git diff --exit-code

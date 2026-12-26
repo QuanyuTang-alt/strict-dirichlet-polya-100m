@@ -1,0 +1,131 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "The strict Dirichlet Pólya inequality in dimensions at least 10^8"
+  description: >-
+    For every integer d ≥ 100,000,000, every open set Ω of finite Lebesgue
+    measure in Euclidean d-space and every E > 0, the number of Dirichlet
+    eigenvalues at most E, counted with multiplicity, is bounded by the Weyl
+    density at E times the volume of Ω reduced by one percent of its free
+    heat loss at time d/(8E). For nonempty Ω this implies the strict
+    Dirichlet Pólya inequality at every positive index. The formalization
+    constructs the self-adjoint Dirichlet Laplacian on complex L², proves
+    compactness of its shifted inverse, constructs an ordered orthonormal
+    eigenbasis, and identifies the min–max levels and their multiplicities
+    with the operator eigenvalues.
+  authors: [Quanyu Tang, Zuoqin Wang]
+  responsible_maintainers: [Quanyu Tang]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: ["35P15", "35J05"]
+
+sources:
+  - title: "The strict Dirichlet Pólya inequality in dimensions at least 10^8"
+    authors: [Quanyu Tang, Zuoqin Wang]
+    type: paper
+    relationship: formalizes
+    location: "Section 3, Definition dir:def and Lemma dir:count. Section 17, Theorem main and Corollary main:strict."
+    note: >-
+      The authors' private manuscript provides the statements and informal
+      proof. Its SHA-256 digest is
+      b8ea6a5314064ba6278694bb47c8fe67a6e390c24fcfe7ffcc9f9e9d1511e532.
+      The manuscript is omitted. Readers can check the mathematics in the
+      repository, but cannot verify the attribution from the manuscript here.
+
+related_formalizations:
+  - id: "https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions"
+    relationship: builds-on
+    note: >-
+      The HighDimPolya library in this repository is drawn from commit
+      c25938c018fe36183393bc1e9b5d8b304ea0070b of the authors' earlier
+      development. It supplies the analytic, variational and operator
+      foundations. The earlier existence of a dimension threshold is
+      insufficient to deduce this explicit bound. The proof derives the
+      numerical estimates in StrictPolya. All required sources are included.
+  - id: "HighDimPolya, privately supplied Lean development, revision 211"
+    relationship: builds-on
+    note: >-
+      This is the predecessor of the above library. The earlier project's
+      metadata credits Doubao for parts of the Lean translation.
+
+status:
+  scope: >-
+    No assumption of boundedness, connectedness or boundary regularity is
+    made. The empty open set has zero count. The strict inequality applies
+    to nonempty open sets and indices starting at one. The two spectral
+    identifications hold in every positive dimension on nonempty open sets
+    of finite measure. The four deliberate placeholders in Challenge.lean
+    belong to the isolated Comparator statements. Solution.lean and its
+    project dependencies contain complete proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: StrictPolya.counting_bound
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StrictPolya.strict_polya
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StrictPolya.spectral_data
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: StrictPolya.operator_spectrum
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: "OpenAI Codex, Lean 4 and Mathlib"
+      tool_setup: >-
+        Codex agents used the supplied proof and the earlier Lean project
+        to develop estimates in parallel, assemble the explicit bound,
+        formalize the spectral identification, review the statements and
+        prepare the build and verification files.
+    - method: agent
+      models: [Doubao, Codex]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        The preceding HighDimPolya project records contributions to the
+        reused proof library from Doubao and Codex.
+  notes: >-
+    The mathematical argument is due to Quanyu Tang and Zuoqin Wang.
+    AI systems wrote substantial portions of the Lean code.
+
+fidelity:
+  divergences: >-
+    The hypotheses, dimension threshold, inclusive comparison, correction
+    coefficient and strict conclusion are as in the manuscript. The formal
+    statement uses the complex graph closure of compactly supported smooth
+    functions and their derivatives. It counts admissible min–max levels.
+    The spectral theorems prove attainment, finiteness and agreement with
+    the operator spectrum including multiplicity. The Gaussian integral in
+    the statement is identified with the free heat semigroup pairing.
+    The strict inequality is deduced by applying the inclusive estimate at
+    the Weyl energy for the specified index. The development formalizes the
+    consequences needed for the results without claiming a line-by-line
+    translation of every intermediate lemma.
+
+review:
+  status: self-assessed
+  notes: >-
+    Codex compared the statements and definitions with the supplied
+    manuscript and checked the proof dependencies. No independent human
+    review or registry acceptance is claimed. Novelty is unknown.

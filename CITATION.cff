@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite this Lean formalization by its authors and the commit used."
+title: "The strict Dirichlet Pólya inequality in dimensions at least 10^8"
+type: software
+authors:
+  - family-names: Tang
+    given-names: Quanyu
+  - family-names: Wang
+    given-names: Zuoqin
+license: Apache-2.0
+repository-code: "https://github.com/QuanyuTang-alt/strict-dirichlet-polya-100m"
+keywords:
+  - spectral theory
+  - Dirichlet Laplacian
+  - Pólya inequality
+  - Lean
