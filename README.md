@@ -1,6 +1,6 @@
 # The strict Dirichlet Pólya inequality in dimensions at least 100,000,000
 
-**Authors — Quanyu Tang and Zuoqin Wang**
+**Authors — Xiang He, Quanyu Tang, and Zuoqin Wang**
 
 This Lean 4 formalization proves an inclusive counting bound with an explicit
 heat correction and the strict Dirichlet Pólya inequality at every eigenvalue
@@ -106,13 +106,13 @@ local replay on macOS or Linux and the sandboxed comparison on Linux.
 
 ## Source and credits
 
-The mathematical proof is by Quanyu Tang and Zuoqin Wang. The source is
-their private manuscript of the same title, Section 3 and Section 17.
+The mathematical proof is by Xiang He, Quanyu Tang, and Zuoqin Wang.
+The source is their private manuscript of the same title, Sections 3 and 17.
 [Project metadata](formalization.yaml) identifies the manuscript and records
 the use of AI. The manuscript is omitted, so the attribution cannot be
 checked from this repository alone.
 
-The included [HighDimPolya library](HighDimPolya) comes from the authors’
+The included [HighDimPolya library](HighDimPolya) comes from the
 [earlier formalization](https://github.com/QuanyuTang-alt/dirichlet-polya-high-dimensions).
 The [bridge to min–max levels](HighDimPolya/StatementBridge.lean) imports
 the form results directly, so the earlier theorem asserting the existence

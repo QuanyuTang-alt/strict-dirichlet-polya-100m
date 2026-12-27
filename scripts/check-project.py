@@ -37,7 +37,7 @@ TARGETS = [
 ]
 AUXILIARY = ["StrictPolya.counting_bound_pairing"]
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
-AUTHORS = ["Quanyu Tang", "Zuoqin Wang"]
+AUTHORS = ["Xiang He", "Quanyu Tang", "Zuoqin Wang"]
 
 
 def require(ok, message):

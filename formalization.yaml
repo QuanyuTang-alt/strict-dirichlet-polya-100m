@@ -14,7 +14,7 @@ project:
     compactness of its shifted inverse, constructs an ordered orthonormal
     eigenbasis, and identifies the min–max levels and their multiplicities
     with the operator eigenvalues.
-  authors: [Quanyu Tang, Zuoqin Wang]
+  authors: [Xiang He, Quanyu Tang, Zuoqin Wang]
   responsible_maintainers: [Quanyu Tang]
   license: Apache-2.0
 
@@ -24,7 +24,7 @@ classification:
 
 sources:
   - title: "The strict Dirichlet Pólya inequality in dimensions at least 10^8"
-    authors: [Quanyu Tang, Zuoqin Wang]
+    authors: [Xiang He, Quanyu Tang, Zuoqin Wang]
     type: paper
     relationship: formalizes
     location: "Section 3, Definition dir:def and Lemma dir:count. Section 17, Theorem main and Corollary main:strict."
@@ -40,7 +40,7 @@ related_formalizations:
     relationship: builds-on
     note: >-
       The HighDimPolya library in this repository is drawn from commit
-      c25938c018fe36183393bc1e9b5d8b304ea0070b of the authors' earlier
+      c25938c018fe36183393bc1e9b5d8b304ea0070b of the earlier
       development. It supplies the analytic, variational and operator
       foundations. The earlier existence of a dimension threshold is
       insufficient to deduce this explicit bound. The proof derives the
@@ -106,7 +106,7 @@ automation:
         The preceding HighDimPolya project records contributions to the
         reused proof library from Doubao and Codex.
   notes: >-
-    The mathematical argument is due to Quanyu Tang and Zuoqin Wang.
+    The mathematical argument is due to Xiang He, Quanyu Tang, and Zuoqin Wang.
     AI systems wrote substantial portions of the Lean code.
 
 fidelity:

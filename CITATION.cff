@@ -3,6 +3,8 @@ message: "Please cite this Lean formalization by its authors and the commit used
 title: "The strict Dirichlet Pólya inequality in dimensions at least 10^8"
 type: software
 authors:
+  - family-names: He
+    given-names: Xiang
   - family-names: Tang
     given-names: Quanyu
   - family-names: Wang
